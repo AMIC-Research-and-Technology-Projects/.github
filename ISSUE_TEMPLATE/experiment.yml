@@ -1,0 +1,62 @@
+name: 🧪 Experiment
+description: Propose or track a research experiment, sweep, or ablation
+labels: ["experiment"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write the hypothesis and the success criteria **before** running anything.
+        Deciding what counts as a positive result after seeing the numbers is how
+        teams fool themselves.
+
+  - type: input
+    id: project
+    attributes:
+      label: Project codename
+      placeholder: airis / ivy / helios
+    validations:
+      required: true
+
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Hypothesis
+      description: What you expect to happen, and why.
+    validations:
+      required: true
+
+  - type: textarea
+    id: method
+    attributes:
+      label: Method
+      description: Setup, dataset, baseline, what varies and what's held fixed.
+    validations:
+      required: true
+
+  - type: textarea
+    id: success
+    attributes:
+      label: Success criteria
+      description: The metric and the threshold. Stated now, before any runs.
+    validations:
+      required: true
+
+  - type: input
+    id: budget
+    attributes:
+      label: Compute budget
+      placeholder: e.g. ~40 GPU-hours
+
+  - type: textarea
+    id: results
+    attributes:
+      label: Results
+      description: Fill in as you go. Include seed, config, and commit hash for anything reported.
+
+  - type: checkboxes
+    id: repro
+    attributes:
+      label: Reproducibility
+      options:
+        - label: Seed, config, and commit hash recorded for every reported number
+        - label: Notebook outputs stripped before committing

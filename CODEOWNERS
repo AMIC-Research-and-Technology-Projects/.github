@@ -1,0 +1,28 @@
+# Org-wide default owners.
+# Repos override this by adding their own CODEOWNERS at their root.
+#
+# Order matters: the LAST matching pattern wins.
+# Owners are auto-requested for review on any PR touching a matched path.
+
+# Fallback — everything, unless something below matches
+*                       @AMIC-Research-and-Technology-Projects/engineering
+
+# Infrastructure and deployment
+/infra/                 @AMIC-Research-and-Technology-Projects/infra
+/terraform/             @AMIC-Research-and-Technology-Projects/infra
+/.github/workflows/     @AMIC-Research-and-Technology-Projects/infra
+Dockerfile              @AMIC-Research-and-Technology-Projects/infra
+docker-compose.yml      @AMIC-Research-and-Technology-Projects/infra
+
+# Anything security-relevant gets a second pair of eyes
+/auth/                  @AMIC-Research-and-Technology-Projects/security
+/security/              @AMIC-Research-and-Technology-Projects/security
+SECURITY.md             @AMIC-Research-and-Technology-Projects/security
+
+# Research artefacts
+/notebooks/             @AMIC-Research-and-Technology-Projects/research
+/experiments/           @AMIC-Research-and-Technology-Projects/research
+
+# Docs
+/docs/                  @AMIC-Research-and-Technology-Projects/docs
+*.md                    @AMIC-Research-and-Technology-Projects/docs
